@@ -34,8 +34,26 @@ jobs:
         run: |
           arduino-cli compile --fqbn esp32:esp32:esp32:PartitionScheme=huge_app --output-dir ./build ESP32_BT_AAC_Receiver
 
+      - name: Install esptool
+        run: pip install esptool
+
+      - name: Make merged.bin
+        run: |
+          ls -l ./build
+          esptool.py --chip esp32 merge_bin \
+            -o ./build/merged.bin \
+            --flash_mode dio \
+            --flash_freq 80m \
+            --flash_size 4MB \
+            0x1000 ./build/ESP32_BT_AAC_Receiver.ino.bootloader.bin \
+            0x8000 ./build/ESP32_BT_AAC_Receiver.ino.partitions.bin \
+            0x10000 ./build/ESP32_BT_AAC_Receiver.ino.bin
+          ls -lh ./build/merged.bin
+
       - name: Upload Binary Artifact
         uses: actions/upload-artifact@v4
         with:
           name: esp32-firmware
-          path: ./build/*.bin
+          path: |
+            ./build/*.bin
+            ./build/merged.bin
