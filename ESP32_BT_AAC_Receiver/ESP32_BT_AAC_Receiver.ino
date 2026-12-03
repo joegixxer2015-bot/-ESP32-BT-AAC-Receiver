@@ -10,9 +10,9 @@ void setup() {
   cfg.channels = 2;
   cfg.bits_per_sample = 16;
   cfg.is_master = true;
-  cfg.pin_bck = 18;
+  cfg.pin_bck = 21;
   cfg.pin_ws = 19;     // LRCK / WS
-  cfg.pin_data = 21;   // DATA
+  cfg.pin_data = 18;   // DATA
   cfg.buffer_count = 12;
   cfg.buffer_size = 1024;
   i2s.begin(cfg);
